@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>NEXO · Training</title>
+<style>
+:root{--bg:#080808;--panel:#141414;--panel2:#202020;--line:#343434;--text:#f5f5f5;--muted:#a3a3a3;--accent:#ffffff;--accent2:#e5e5e5;--warn:#d4d4d4}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#191919 0,#080808 340px);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:760px;margin:auto;padding:20px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 22px}.brand{font-size:12px;letter-spacing:3px;color:var(--accent);font-weight:800}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:7px 10px;border-radius:20px}
+h1{font-size:32px;line-height:1.05;margin:0 0 8px;letter-spacing:-1px}.sub{color:var(--muted);margin:0 0 20px;line-height:1.5}
+.hero{background:linear-gradient(135deg,#242424,#111111);border:1px solid #3b3b3b;border-radius:20px;padding:18px;margin-bottom:18px}
+.hero small{color:var(--accent);font-weight:700;letter-spacing:1.4px}.hero p{color:#d2dbea;line-height:1.5;margin:8px 0 0;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}.stat{background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:14px}.stat b{display:block;font-size:22px}.stat span{color:var(--muted);font-size:11px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:13px 8px;border-radius:12px;font-weight:700}.tab.active{background:var(--accent);color:#111111;border-color:var(--accent)}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:22px 0 12px}.sectionhead h2{margin:0;font-size:20px}.sectionhead span{font-size:12px;color:var(--muted)}
+.exercise{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}.ex-top{display:flex;gap:12px;align-items:flex-start}.check{width:23px;height:23px;accent-color:var(--accent);flex:none;margin-top:2px}.ex-title{font-weight:750;font-size:15px}.meta{color:var(--muted);font-size:12px;margin-top:5px}.tip{font-size:12px;color:#c4d0e2;line-height:1.45;margin:10px 0 0 35px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0 35px}.field label{display:block;font-size:10px;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.7px}.field input,.notes{width:100%;background:#090909;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;min-width:0}.notes{margin-top:10px;min-height:60px;resize:vertical}
+.progress{height:7px;background:#383838;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;background:var(--accent);width:0%;transition:width .2s}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:10px 13px;border-radius:10px;font-weight:650}.btn.primary{background:var(--accent);color:#111111;border-color:var(--accent)}
+.notice{background:#292719;border:1px solid #5b4b28;border-radius:14px;padding:14px;color:#f5e4bd;font-size:12px;line-height:1.5;margin:18px 0}
+.footer{font-size:11px;color:var(--muted);line-height:1.5;margin-top:22px}
+.hidden{display:none!important}
+@media(min-width:600px){main{padding:30px 24px 60px}.exercise{padding:17px}.inputs{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><div class="brand">NEXO / TRAINING</div><div class="tag">STRENGTH PROGRAM · 3 DAYS</div></div>
+ <h1>Entrena con<br>cabeza.</h1>
+ <p class="sub">Fuerza, constancia y salud. Registra cada sesión y construye progresión sin prisas.</p>
+ <div class="hero"><small>OBJETIVO · RECOMPOSICIÓN CORPORAL</small><p>Tras 4 meses sin fuerza, las primeras 2 semanas haz 2 series por ejercicio y deja 3–4 repeticiones en reserva. Desde la semana 3, sube a 3 series solo si recuperas bien y la rodilla lo tolera. No entrenes al fallo al principio.</p></div>
+ <div class="stats">
+  <div class="stat"><b id="doneCount">0</b><span>Ejercicios hoy</span></div>
+  <div class="stat"><b id="totalCount">6</b><span>Ejercicios sesión</span></div>
+  <div class="stat"><b id="sessionPct">0%</b><span>Completado</span></div>
+ </div>
+ <div class="tabs">
+  <button class="tab active" data-day="a">DÍA A</button><button class="tab" data-day="b">DÍA B</button><button class="tab" data-day="c">DÍA C</button>
+ </div>
+ <div class="sectionhead"><h2 id="dayTitle">Día A · Full body</h2><span id="dayFocus">Base + técnica</span></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div id="exerciseList"></div>
+ <div class="notice"><b>Adaptación por síndrome patelofemoral</b><br>Esta tabla evita saltos, zancadas, sentadillas profundas, carrera y empujes fuertes contra el suelo. No es una rehabilitación específica de rodilla: el trabajo de cuádriceps debe ajustarse a lo que toleres y, preferiblemente, a las pautas de tu fisio. Durante el entrenamiento mantén el dolor bajo y estable; si aumenta, altera la técnica o sigue peor al día siguiente, reduce rango/carga o retira ese ejercicio. No entrenes atravesando dolor.</div>
+ <div class="actions"><button class="btn primary" id="saveBtn">Guardar sesión</button><button class="btn" id="resetBtn">Desmarcar día</button><button class="btn" id="historyBtn">Ver historial</button></div>
+ <div id="history" class="hidden"></div>
+ <p class="footer">Frecuencia: deja al menos un día entre sesiones (por ejemplo, lunes-miércoles-viernes). Calentamiento: 5–8 min de bici suave o caminata cómoda + 1–2 series de aproximación del primer ejercicio. Semanas 1–2: 2 series por ejercicio y 3 repeticiones en reserva. Desde semana 3, si recuperas bien, usa las series indicadas. Progresión doble: primero suma repeticiones dentro del rango; cuando completes el máximo en todas las series con técnica limpia y margen, aumenta el peso un 2–5%. Mantén 1–3 repeticiones en reserva; no hace falta llegar al fallo. La duración será la que necesites, sin prisas entre series.</p>
+</main>
+<script>
+const plans={
+ a:{title:"Día A · Full body",focus:"Empuje + tirón + posterior",items:[
+ ["Press de pecho en máquina","3 × 6–10","90–120 s","Pecho apoyado, recorrido controlado y 1–3 repeticiones en reserva."],
+ ["Jalón al pecho agarre neutro","3 × 8–12","90 s","Lleva los codos hacia abajo; evita balancearte."],
+ ["Hip thrust en máquina","3 × 8–12","90–120 s","Pausa breve arriba; no hiperextiendas la zona lumbar."],
+ ["Remo sentado en polea","3 × 8–12","90 s","Tronco estable y vuelta lenta."],
+ ["Curl femoral sentado","3 × 10–15","60–90 s","Controla ambas fases y usa un rango cómodo."],
+ ["Elevación lateral en máquina","2 × 12–15","60 s","Carga ligera-media, sin impulso."],
+ ["Pallof press en polea","2 × 10–12 por lado","45–60 s","Resiste la rotación; abdomen firme."]
+ ]},
+ b:{title:"Día B · Full body",focus:"Espalda + hombro + cadera",items:[
+ ["Remo con pecho apoyado","3 × 8–12","90 s","Pecho siempre apoyado; evita tirar con la zona lumbar."],
+ ["Press de hombro en máquina","3 × 8–10","90 s","Rango sin molestias y sin bloquear los codos."],
+ ["Peso muerto rumano con mancuernas","3 × 8–10","120 s","Bisagra de cadera, rodillas desbloqueadas y espalda neutra."],
+ ["Press de pecho inclinado en máquina","2 × 10–12","90 s","Esfuerzo moderado; controla la bajada."],
+ ["Abducción de cadera en máquina","3 × 12–15","60 s","Pelvis estable; no rebotes."],
+ ["Curl de bíceps en polea","2–3 × 10–15","60 s","Codos quietos y recorrido completo cómodo."],
+ ["Extensión de tríceps en polea","2–3 × 10–15","60 s","Codos pegados al cuerpo."]
+ ]},
+ c:{title:"Día C · Full body",focus:"Volumen + cadena posterior",items:[
+ ["Press de pecho en máquina (agarre distinto)","3 × 8–12","90 s","No fuerces el estiramiento al fondo."],
+ ["Jalón al pecho agarre amplio cómodo","3 × 8–12","90 s","Sin impulso; lleva la barra hacia la parte alta del pecho."],
+ ["Pull-through en polea","3 × 10–12","90 s","Lleva la cadera atrás; evita convertirlo en una sentadilla."],
+ ["Curl femoral tumbado o sentado","3 × 10–15","60–90 s","Elige la variante que mejor toleres."],
+ ["Extensión de espalda en máquina/banco","2 × 10–12","60–90 s","Movimiento corto desde la cadera; sin hiperextender."],
+ ["Face pull en polea","2–3 × 12–15","60 s","Tira hacia la cara con control y hombros bajos."],
+ ["Dead bug","2 × 8–10 por lado","45–60 s","Lumbar estable; si el suelo molesta, sustitúyelo por Pallof press."]
+ ]}
+};
+let day="a";
+const storeKey="forge_training_v1";
+let data=JSON.parse(localStorage.getItem(storeKey)||'{"sessions":[]}');
+function key(d,i){return d+"_"+i}
+function render(){
+ const p=plans[day];document.getElementById("dayTitle").textContent=p.title;document.getElementById("dayFocus").textContent=p.focus;
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.day===day));
+ const list=document.getElementById("exerciseList");list.innerHTML="";
+ p.items.forEach((it,i)=>{
+  const saved=(data.current||{})[key(day,i)]||{};
+  const card=document.createElement("section");card.className="exercise";
+  card.innerHTML=`<div class="ex-top"><input class="check" type="checkbox" aria-label="Ejercicio completado" ${saved.done?"checked":""}><div><div class="ex-title">${it[0]}</div><div class="meta">${it[1]} · Descanso ${it[2]}</div></div></div><div class="tip">${it[3]}</div><div class="inputs"><div class="field"><label>Peso (kg)</label><input type="number" min="0" step="0.5" inputmode="decimal" placeholder="—" value="${saved.weight||""}" data-field="weight"></div><div class="field"><label>Reps realizadas</label><input type="text" placeholder="Ej. 10, 10, 9" value="${saved.reps||""}" data-field="reps"></div><div class="field"><label>Esfuerzo (1–10)</label><input type="number" min="1" max="10" inputmode="numeric" placeholder="7" value="${saved.effort||""}" data-field="effort"></div><div class="field"><label>Notas</label><input type="text" placeholder="Opcional" value="${saved.note||""}" data-field="note"></div></div>`;
+  const check=card.querySelector(".check");check.addEventListener("change",()=>{getEntry(i).done=check.checked;updateStats()});
+  card.querySelectorAll("[data-field]").forEach(inp=>inp.addEventListener("input",()=>{getEntry(i)[inp.dataset.field]=inp.value;persist()}));
+  list.appendChild(card);
+ });
+ updateStats();
+}
+function getEntry(i){data.current=data.current||{};data.current[key(day,i)]=data.current[key(day,i)]||{};return data.current[key(day,i)]}
+function persist(){localStorage.setItem(storeKey,JSON.stringify(data))}
+function updateStats(){
+ const n=plans[day].items.length;let done=plans[day].items.filter((_,i)=>(data.current||{})[key(day,i)]?.done).length;
+ document.getElementById("doneCount").textContent=done;document.getElementById("totalCount").textContent=n;document.getElementById("sessionPct").textContent=Math.round(done/n*100)+"%";document.getElementById("bar").style.width=(done/n*100)+"%";persist();
+}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{day=t.dataset.day;render()}));
+document.getElementById("saveBtn").addEventListener("click",()=>{
+ const record={date:new Date().toLocaleString("es-ES"),day:plans[day].title,items:plans[day].items.map((it,i)=>({name:it[0],...(data.current||{})[key(day,i)]}))};
+ data.sessions=data.sessions||[];data.sessions.unshift(record);data.current={};persist();render();showHistory();alert("Sesión guardada en este dispositivo.");
+});
+document.getElementById("resetBtn").addEventListener("click",()=>{if(confirm("¿Desmarcar y borrar los datos de este día?")){plans[day].items.forEach((_,i)=>delete (data.current||{})[key(day,i)]);persist();render()}});
+function showHistory(){const el=document.getElementById("history");el.classList.remove("hidden");el.innerHTML="<div class='sectionhead'><h2>Historial</h2><span>Guardado en este móvil</span></div>"+((data.sessions||[]).length?data.sessions.slice(0,12).map(s=>`<div class="exercise"><b>${s.day}</b><div class="meta">${s.date}</div>${s.items.map(x=>`<div class="meta">${x.name}: ${x.weight||"—"} kg · ${x.reps||"—"} reps</div>`).join("")}</div>`).join(""):"<p class='meta'>Todavía no hay sesiones guardadas.</p>");}
+document.getElementById("historyBtn").addEventListener("click",showHistory);
+render();
+</script>
+</body></html>

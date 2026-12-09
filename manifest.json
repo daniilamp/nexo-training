@@ -1,0 +1,18 @@
+{
+  "name": "NEXO Training",
+  "short_name": "NEXO",
+  "description": "Strength, focus and progress.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
